@@ -1,0 +1,19 @@
+# Windows-only WireGuard driver — not needed in Linux containers
+wintun.dll
+
+# Compiled Windows binaries
+*.exe
+*.exe~
+
+# Flutter client — not part of the server image
+vpn_client/
+
+# Build cache
+vendor/
+
+# Docs and test artefacts
+*.md
+*_test.go
+REQUIREMENTS.md
+TEST_GUIDE.md
+VERIFICATION_REPORT.md

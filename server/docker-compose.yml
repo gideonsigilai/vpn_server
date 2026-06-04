@@ -1,0 +1,44 @@
+services:
+  vpnserver:
+    build: .
+    container_name: vpnserver
+    restart: unless-stopped
+
+    # Required to create the TUN interface and manage iptables rules
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+    # Expose the host's TUN subsystem into the container
+    devices:
+      - /dev/net/tun:/dev/net/tun
+
+    # Enable kernel IP forwarding inside the container
+    sysctls:
+      - net.ipv4.ip_forward=1
+
+    ports:
+      # WireGuard UDP tunnel — must match VPN_PORT
+      - "51820:51820/udp"
+      # HTTP dashboard
+      - "8080:8080/tcp"
+
+    environment:
+      # ── Required ──────────────────────────────────────────────────────────
+      # Server's WireGuard private key (base64).
+      # Generate with: ./vpnserver genkey  or  ./vpnserver setup <your-ip>
+      - VPN_PRIVATE_KEY=${VPN_PRIVATE_KEY}
+
+      # Comma-separated list of client public keys (base64).
+      # Each key gets assigned the next IP: 10.0.0.2, 10.0.0.3, …
+      - VPN_CLIENT_KEYS=${VPN_CLIENT_KEYS}
+
+      # ── Optional (defaults shown) ──────────────────────────────────────────
+      - VPN_PORT=51820
+      - VPN_SERVER_IP=10.0.0.1
+      - VPN_NETMASK=255.255.255.0
+      - VPN_MTU=1420
+      - VPN_KEEPALIVE=25
+      - VPN_DASHBOARD_PORT=8080
+      # Inside a Docker container the LAN interface is typically eth0
+      - VPN_OUTBOUND_IFACE=eth0

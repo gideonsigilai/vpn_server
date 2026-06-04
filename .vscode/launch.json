@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Flutter (Development)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": [
+                "--dart-define-from-file=.env",
+                "--dart-define=SERVER_IP=192.168.4.57",
+                "--dart-define=SERVER_PORT=51820",
+                "--dart-define=API_BASE_URL=http://192.168.4.57:8080",
+                "--dart-define=DNS_SERVER=1.1.1.1"
+            ]
+        },
+        {
+            "name": "Flutter (Production)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": [
+                "--dart-define=SERVER_IP=${env:SERVER_IP}",
+                "--dart-define=SERVER_PORT=${env:SERVER_PORT}",
+                "--dart-define=API_BASE_URL=${env:API_BASE_URL}",
+                "--dart-define=DNS_SERVER=${env:DNS_SERVER}"
+            ]
+        }
+    ]
+}
