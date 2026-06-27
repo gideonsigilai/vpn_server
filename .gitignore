@@ -11,7 +11,7 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
-
+node_modules
 # Environment files
 .env
 server/.env
